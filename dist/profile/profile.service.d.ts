@@ -1,0 +1,56 @@
+import { PrismaService } from '../prisma/prisma.service';
+import { CreateProfileDto, UpdateProfileDto } from './dto/profile.dto';
+export declare class ProfileService {
+    private readonly prisma;
+    constructor(prisma: PrismaService);
+    create(data: CreateProfileDto): Promise<{
+        name: string;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    findAll(): Promise<({
+        users: {
+            name: string;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            email: string;
+            password: string;
+            profileId: string;
+        }[];
+    } & {
+        name: string;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+    })[]>;
+    findOne(id: string): Promise<{
+        users: {
+            name: string;
+            id: string;
+            createdAt: Date;
+            updatedAt: Date;
+            email: string;
+            password: string;
+            profileId: string;
+        }[];
+    } & {
+        name: string;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    update(id: string, data: UpdateProfileDto): Promise<{
+        name: string;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    remove(id: string): Promise<{
+        name: string;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+}
